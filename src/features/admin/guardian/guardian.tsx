@@ -9,6 +9,8 @@ interface GuardianPageProps {
   searchParams: {
     page?: string;
     limit?: string;
+    search?: string;
+    status?: string;
   };
 }
 
@@ -16,7 +18,10 @@ export const Guardian = async ({ searchParams }: GuardianPageProps) => {
   const page = Number(searchParams?.page) || 1;
   const limit = Number(searchParams?.limit) || 10;
 
-  const response = await getGuardians(page, limit);
+  const response = await getGuardians(page, limit, {
+    search: searchParams?.search,
+    status: searchParams?.status,
+  });
 
   console.log(response);
 

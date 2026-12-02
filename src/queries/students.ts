@@ -14,12 +14,20 @@ import { revalidatePath } from "next/cache";
 const getStudents = async (
   page: number,
   limit: number,
+  filters: { search?: string; status?: string; level?: string } = {},
 ): Promise<ApiResponse<StudentsData> | ApiError> => {
   const token = await getAuthToken();
   try {
     const res = await axios.get(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/admins/students?page=${page}&limit=${limit}`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/admins/students`,
       {
+        params: {
+          page,
+          limit,
+          ...(filters.search ? { search: filters.search } : {}),
+          ...(filters.status ? { status: filters.status } : {}),
+          ...(filters.level ? { level: filters.level } : {}),
+        },
         headers: {
           Authorization: `Bearer ${token}`,
         },

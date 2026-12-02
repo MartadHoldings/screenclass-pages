@@ -12,9 +12,16 @@ import { StudentsData, PaginationInfo } from "@/types/queries";
 import { suspendStudent, deleteStudent } from "@/queries/students";
 import { toast } from "sonner";
 import { subscribeUser } from "@/queries/subscription";
+import { TableFilters } from "@/components/tables/table-filters";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export const Client = ({ studentsData }: { studentsData: StudentsData }) => {
+export const Client = ({
+  studentsData,
+  levels,
+}: {
+  studentsData: StudentsData;
+  levels?: { _id: string; name: string }[];
+}) => {
   const { activeDropDown, setActiveDropDown, selectedPlan, setSelectedPlan } =
     useAppInteractionContext();
   const [loading, setLoading] = React.useState(false);
@@ -126,7 +133,9 @@ export const Client = ({ studentsData }: { studentsData: StudentsData }) => {
 
   return (
     <>
-      <div className="mt-10">
+      <TableFilters levels={levels} />
+
+      <div className="mt-6">
         <DynamicTable
           data={extractData()}
           onAddContent={false}

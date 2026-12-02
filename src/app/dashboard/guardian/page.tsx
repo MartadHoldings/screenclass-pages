@@ -5,6 +5,9 @@ interface PageProps {
   searchParams: Promise<{
     page?: string;
     limit?: string;
+    search?: string;
+    status?: string;
+    level?: string;
   }>;
 }
 

@@ -11,6 +11,7 @@ import DynamicTable from "@/components/tables/dynamic-data-table";
 import { GuardianData } from "@/types/queries";
 import { deleteGuardian, suspendGuardian } from "@/queries/guardian";
 import { toast } from "sonner";
+import { TableFilters } from "@/components/tables/table-filters";
 import { useRouter, useSearchParams } from "next/navigation";
 
 export const Client = ({ guardianData }: { guardianData: GuardianData }) => {
@@ -101,7 +102,9 @@ export const Client = ({ guardianData }: { guardianData: GuardianData }) => {
     <>
       <h2 className="text-[1.3rem] font-semibold">All Guardian</h2>
 
-      <div className="mt-10">
+      <TableFilters />
+
+      <div className="mt-6">
         <DynamicTable
           data={extractData()}
           dropdownAction
